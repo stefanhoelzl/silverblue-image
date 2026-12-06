@@ -1,4 +1,4 @@
-# Access to the RP2350-based debug probe and its boot ROM for libusb tools - pyusb, picotool,
+# Access to debug probes and the RP2350 boot ROM for libusb tools - pyusb, picotool,
 # probe-rs, OpenOCD, pyOCD - including from a rootless podman container run with
 # --userns=keep-id and /dev/bus/usb bind-mounted, where the ACL for the seat user's uid is
 # what lets the container open the node.
@@ -24,5 +24,9 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0001", TAG+="uaccess
 # STMicroelectronics STLINK-V3 (0483:374e). ST's vendor ID covers every STM32 USB device, so
 # this one is matched by product.
 SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="374e", TAG+="uaccess"
+
+# NXP MCU-Link with its CMSIS-DAP firmware (1fc9:0143). NXP's vendor ID covers its
+# microcontrollers' own USB devices too, so this one is matched by product.
+SUBSYSTEM=="usb", ATTR{idVendor}=="1fc9", ATTR{idProduct}=="0143", TAG+="uaccess"
 
 # The probe firmware's own VID:PID gets a line here once it is chosen.
